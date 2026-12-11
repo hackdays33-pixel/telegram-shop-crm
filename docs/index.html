@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1621">
+<title>GadgetUA — Telegram-бот + CRM (демо)</title>
+<meta name="description" content="Інтерактивне демо Telegram-бота для продажів з CRM: каталог, кошик, Нова Пошта, післяплата, ТТН, розсилки.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">🛍</span><span class="bname">GadgetUA · Бот + CRM</span></div>
+  <nav class="switch" role="tablist">
+    <button id="tabBot" class="on" data-view="bot">📱 Telegram-бот<span id="botBadge" class="badge hidden">0</span></button>
+    <button id="tabCrm" data-view="crm">💼 CRM-панель<span id="crmBadge" class="badge hidden">0</span></button>
+  </nav>
+  <div class="sync-note">⚡ Бот і CRM синхронізовані в реальному часі — оформіть замовлення зліва й керуйте ним справа</div>
+  <button class="reset" id="resetBtn" title="Скинути демо">↺</button>
+</header>
+
+<main class="views">
+  <!-- ===== Telegram-бот ===== -->
+  <section class="view" id="botView">
+    <div class="phone">
+      <div class="tg-head">
+        <div class="tg-ava">🛍</div>
+        <div><div class="tg-title">GadgetUA Shop</div><div class="tg-sub">бот</div></div>
+        <div class="sp"></div>
+        <button class="icon-btn" id="openShopTop" title="Магазин">🛒</button>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="reply-kb">
+        <button class="wide" id="kbShop">🛍 Відкрити магазин</button>
+        <button id="kbOrders">📦 Мої замовлення</button>
+        <button id="kbHelp">💬 Підтримка</button>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="msgInput" placeholder="Повідомлення" maxlength="300">
+        <button class="send" type="submit" aria-label="Надіслати">➤</button>
+      </form>
+
+      <div class="miniapp" id="miniapp" aria-hidden="true">
+        <div class="ma-head">
+          <button class="ma-close" id="maBack">✕ Закрити</button>
+          <div class="ttl" id="maTitle">Магазин</div>
+          <button class="ma-close" id="maCart">🛒 <span id="maCartN">0</span></button>
+        </div>
+        <div class="ma-body" id="maBody"></div>
+        <div class="cartbar hidden" id="cartbar">
+          <div class="sum"><small id="cbCount"></small><b id="cbSum"></b></div>
+          <button class="btn" id="cbGo">Кошик →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CRM ===== -->
+  <section class="view hidden" id="crmView">
+    <div class="crm">
+      <div class="crm-tabs" id="crmTabs">
+        <button data-t="dash" class="on">📊 Дашборд</button>
+        <button data-t="orders">🧾 Замовлення</button>
+        <button data-t="products">📦 Товари</button>
+        <button data-t="customers">👥 Клієнти</button>
+        <button data-t="broadcast">📣 Розсилка</button>
+      </div>
+      <div id="crmBody"></div>
+    </div>
+  </section>
+</main>
+<div id="sheetRoot"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1621">
+<title>CRM — магазин у Telegram</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+ .views{display:block!important;max-width:1200px;padding:0}
+ .crm{padding:12px}
+ .topbar .sp{flex:1}
+ .status-dot{font-size:12px;color:var(--muted);white-space:nowrap}
+ .login{max-width:360px;margin:12vh auto;padding:20px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">💼</span><span id="shopName">CRM</span></div>
+  <div class="sp"></div>
+  <span class="status-dot" id="botStatus"></span>
+  <button class="reset" id="logout" title="Вийти">⎋</button>
+</header>
+<main class="views">
+  <section id="loginView" class="login hidden panel">
+    <h3>🔐 Вхід у CRM</h3>
+    <input class="inp" id="pwd" type="password" placeholder="Пароль CRM_PASSWORD">
+    <div class="err" id="loginErr"></div>
+    <button class="btn full" id="loginBtn">Увійти</button>
+  </section>
+  <section id="app" class="crm hidden">
+    <div class="crm-tabs" id="crmTabs">
+      <button data-t="dash" class="on">📊 Дашборд</button>
+      <button data-t="orders">🧾 Замовлення</button>
+      <button data-t="products">📦 Товари</button>
+      <button data-t="customers">👥 Клієнти</button>
+      <button data-t="broadcast">📣 Розсилка</button>
+    </div>
+    <div id="crmBody"></div>
+  </section>
+</main>
+<div id="sheetRoot"></div>
+<script src="/static/crm.js"></script>
+</body>
+</html>
